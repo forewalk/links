@@ -1,0 +1,37 @@
+{
+  "updated": "2026-12-27",
+  "products": [
+    {
+      "no": "01",
+      "image": "assets/item-01.jpg",
+      "title": "모노케어 3구 개별 안전커버 멀티탭",
+      "subtitle": "화이트 · 1.5m · 1개",
+      "specs": [
+        "3구 개별 ON/OFF 스위치 (양극차단)",
+        "정격 250V~ · 16A (최대 2,800W 표기) · KC 인증 HU04154-19003C",
+        "랜덤 안전커버 1종 동봉 · 벽면 고정 나사홀 · 난연 재질"
+      ],
+      "safetyNote": "과부하 차단 없음 · 전열기구·대형가전 사용 불가 (700W 이상은 단독 사용)",
+      "priceNote": "가격은 토스쇼핑에서 확인",
+      "tag": ["멀티탭", "3구", "개별 스위치", "안전커버", "화이트"],
+      "buyUrl": "https://toss.shopping/_m/hgQbSi8y",
+      "shortsUrl": "https://www.youtube.com/shorts/xPww-5dIdA4"
+    },
+    {
+      "no": "02",
+      "image": "assets/item-02.jpg",
+      "title": "파이어스탑119 자동소화 고용량 멀티탭",
+      "subtitle": "4,000W · 16A · 4구 · 1.8m · 1개",
+      "specs": [
+        "최대 4,000W · 16A 250V~ · 4구 개별 스위치",
+        "메인 스위치 과부하 차단 · 자동소화 마이크로캡슐 내장",
+        "KC 전기안전인증 JH04219-26002B · 국내 제조"
+      ],
+      "safetyNote": "에어컨·실외기는 벽면 단독 콘센트가 1순위이며, 누전차단기 미내장",
+      "priceNote": "가격은 토스쇼핑에서 확인",
+      "tag": ["멀티탭", "고용량", "4구", "과부하 차단", "자동소화", "에어컨"],
+      "buyUrl": "https://toss.shopping/_m/vjlesuK1",
+      "shortsUrl": "https://www.youtube.com/shorts/XENoklIR2Do"
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f6f8">
+<title>포너포믹스 · 쇼츠 추천템</title>
+<meta name="description" content="포너포믹스 쇼츠에서 소개한 추천템을 번호로 찾아 바로 구매 링크로 이동하는 페이지입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="포너포믹스 · 쇼츠 추천템">
+<meta property="og:description" content="쇼츠에서 말한 번호를 검색해 보세요. 번호 하나로 추천템을 바로 찾을 수 있습니다.">
+<meta property="og:url" content="https://forewalk.github.io/links/">
+<meta property="og:image" content="https://forewalk.github.io/links/assets/item-01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182f6'/%3E%3Cpath d='M36 10 17 35h11l-3 19 21-27H34l2-17z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --text:#191f28;
+    --sub:#4e5968;
+    --muted:#8b95a1;
+    --line:#e5e8eb;
+    --line-strong:#d6dbe1;
+    --accent:#3182f6;
+    --accent-dark:#1b64da;
+    --accent-soft:#e8f3ff;
+    --warn-bg:#fff8e8;
+    --warn-line:#ffd98a;
+    --warn-text:#6b4a00;
+    --radius:20px;
+    --shadow:0 2px 12px rgba(25,31,40,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit}
+  [hidden]{display:none !important}
+
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+
+  /* ── header ── */
+  .top{padding:24px 0 14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    flex:0 0 44px;width:44px;height:44px;border-radius:14px;
+    background:linear-gradient(140deg,#4b97ff,#1b64da);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(49,130,246,.32);
+  }
+  .logo svg{width:24px;height:24px;fill:#fff}
+  h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  h1 .dot{color:var(--accent);font-weight:900}
+  .tagline{margin:3px 0 0;font-size:13px;color:var(--muted);font-weight:500}
+
+  /* ── disclosure ── */
+  .disclosure{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--warn-bg);border:1px solid var(--warn-line);
+    border-radius:16px;padding:13px 14px;margin:0 0 6px;
+  }
+  .disc-ico{font-size:17px;line-height:1.4;flex:0 0 auto}
+  .disc-main{margin:0;font-size:13.5px;font-weight:700;color:var(--warn-text);line-height:1.5}
+  .disc-sub{margin:4px 0 0;font-size:12px;color:#8a6a1f;line-height:1.45;font-weight:500}
+
+  /* ── search (sticky) ── */
+  .searchbar{
+    position:sticky;top:0;z-index:20;
+    margin:0 -16px;padding:12px 16px 8px;
+    background:linear-gradient(180deg,var(--bg) 86%,rgba(245,246,248,0));
+  }
+  .searchbox{position:relative}
+  .searchbox .ico{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:20px;height:20px;pointer-events:none;color:var(--muted);
+  }
+  #q{
+    width:100%;height:54px;border-radius:16px;
+    border:1.5px solid var(--line-strong);background:#fff;color:var(--text);
+    padding:0 48px 0 44px;font-size:16px;font-weight:600;
+    outline:none;appearance:none;-webkit-appearance:none;
+    box-shadow:0 2px 8px rgba(25,31,40,.04);
+    transition:border-color .15s,box-shadow .15s;
+  }
+  #q::placeholder{color:#a4adb8;font-weight:500}
+  #q:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(49,130,246,.14)}
+  #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+  .clear{
+    position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border-radius:50%;border:0;background:transparent;
+    color:var(--muted);font-size:15px;font-weight:800;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .clear:active{background:#eef0f3}
+  .status{margin:8px 2px 0;font-size:12.5px;color:var(--muted);font-weight:500;min-height:1.2em}
+
+  /* ── product cards ── */
+  .list{display:flex;flex-direction:column;gap:18px;margin-top:4px}
+  .card{
+    background:var(--card);border:1px solid #eaeef2;border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .media{position:relative;background:#fff;border-bottom:1px solid #f0f2f5}
+  .media img{
+    display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;
+  }
+  .badge{
+    position:absolute;left:14px;top:14px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(140deg,#4b97ff,#1b64da);color:#fff;
+    font-size:16px;font-weight:900;letter-spacing:.02em;
+    padding:7px 13px;border-radius:999px;
+    box-shadow:0 4px 10px rgba(27,100,218,.35);
+    font-variant-numeric:tabular-nums;
+  }
+  .body{padding:17px 17px 19px}
+  .title{margin:0;font-size:20px;line-height:1.32;font-weight:800;letter-spacing:-.02em}
+  .subtitle{margin:5px 0 0;font-size:14px;font-weight:600;color:var(--sub)}
+  .specs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .specs li{position:relative;padding-left:15px;font-size:14.5px;line-height:1.48;color:#333d4b;font-weight:500}
+  .specs li::before{
+    content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+  }
+  .safety{
+    margin:14px 0 0;padding:11px 12px;border-radius:12px;
+    background:#f7f8fa;border:1px solid #eef0f3;
+    font-size:13.5px;line-height:1.5;color:var(--sub);font-weight:500;
+  }
+  .safety strong{display:block;margin-bottom:2px;font-size:12px;font-weight:800;color:#d97706;letter-spacing:.01em}
+  .price{margin:12px 0 0;font-size:13px;color:var(--muted);font-weight:500}
+  .btn-buy{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:13px;height:58px;border-radius:16px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    font-size:17px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 4px 12px rgba(49,130,246,.28);
+    transition:background .15s,transform .08s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-buy:active{background:var(--accent-dark);transform:scale(.985)}
+  .btn-buy .arrow{font-size:18px;line-height:1}
+  .btn-note{margin:8px 0 0;text-align:center;font-size:11.5px;color:var(--muted);font-weight:500}
+  .btn-shorts{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:10px;height:50px;border-radius:14px;
+    background:#fff;border:1.5px solid var(--line);color:#333d4b;text-decoration:none;
+    font-size:15px;font-weight:700;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-shorts:active{background:#f2f4f6}
+  .btn-shorts .play{font-size:10px;color:#ff2b2b}
+
+  /* ── empty ── */
+  .empty{
+    background:#fff;border:1px dashed var(--line-strong);border-radius:var(--radius);
+    padding:38px 20px;text-align:center;margin-top:4px;
+  }
+  .empty .e-ico{font-size:28px}
+  .empty .e-title{margin:10px 0 0;font-size:16px;font-weight:800}
+  .empty .e-sub{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+
+  /* ── channels ── */
+  .sec-title{margin:34px 2px 12px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .sec-title small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .channels{display:flex;flex-direction:column;gap:9px}
+  .ch{
+    display:flex;align-items:center;gap:12px;
+    min-height:58px;padding:11px 14px;
+    background:#fff;border:1px solid #eaeef2;border-radius:16px;
+    text-decoration:none;box-shadow:0 1px 4px rgba(25,31,40,.04);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ch:active{background:#f5f6f8}
+  .ch-ico{
+    flex:0 0 36px;width:36px;height:36px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:900;color:#fff;letter-spacing:-.02em;
+  }
+  .ch-ico.yt{background:#ff0000}
+  .ch-ico.tt{background:#ff5a1f}
+  .ch-ico.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+  .ch-ico.th{background:#101010}
+  .ch-ico.x{background:#000}
+  .ch-txt{flex:1;min-width:0}
+  .ch-name{display:block;font-size:15px;font-weight:700;line-height:1.35}
+  .ch-handle{display:block;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+  .ch-go{flex:0 0 auto;color:#b0b8c1;font-size:18px;font-weight:700}
+
+  /* ── footer ── */
+  footer{
+    margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+    text-align:center;font-size:12px;color:var(--muted);line-height:1.75;font-weight:500;
+  }
+  footer p{margin:0}
+  footer .f-brand{font-weight:800;color:var(--sub);font-size:13px;margin-bottom:4px}
+
+  @media (min-width:480px){
+    .title{font-size:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 14H10l-1 8 9-12h-5.5L13 2z"/></svg>
+      </div>
+      <div>
+        <h1>포너포믹스 <span class="dot">·</span> 쇼츠 추천템</h1>
+        <p class="tagline">쇼츠에서 말한 번호를 검색해 보세요</p>
+      </div>
+    </div>
+  </header>
+
+  <aside class="disclosure" role="note" aria-label="제휴 링크 안내">
+    <span class="disc-ico" aria-hidden="true">📢</span>
+    <div>
+      <p class="disc-main">이 페이지의 제휴 링크를 통해 구매하시면 일정액의 수수료를 제공받을 수 있습니다.</p>
+      <p class="disc-sub">가격·재고·배송은 토스쇼핑 판매처 기준이며 달라질 수 있습니다.</p>
+    </div>
+  </aside>
+
+  <div class="searchbar" role="search">
+    <div class="searchbox">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.6-3.6"></path>
+      </svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             enterkeyhint="search" placeholder="번호 또는 상품명 검색 (예: 01, 멀티탭)" aria-label="상품 번호 또는 이름 검색">
+      <button id="clear" class="clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+  </div>
+
+  <main id="list" class="list" aria-label="추천 상품 목록"></main>
+
+  <div id="empty" class="empty" hidden>
+    <div class="e-ico" aria-hidden="true">🔍</div>
+    <p class="e-title">검색 결과가 없습니다</p>
+    <p class="e-sub">번호(예: 01) 또는 상품 이름(예: 멀티탭)으로 검색해 보세요.</p>
+  </div>
+
+  <section aria-labelledby="ch-title">
+    <h2 id="ch-title" class="sec-title">채널 구경하기<small>새 영상과 추천템 소식은 여기서 확인하세요</small></h2>
+    <div class="channels">
+      <a class="ch" href="https://www.youtube.com/@%EC%A0%9C%EB%83%90-p1t" target="_blank" rel="noopener">
+        <span class="ch-ico yt" aria-hidden="true">▶</span>
+        <span class="ch-txt"><span class="ch-name">유튜브 · 제냐 쇼츠</span><span class="ch-handle">@제냐-p1t</span></span>
+        <span class="ch-go" aria-hidden="true">›</span>
+      </a>
+      <a class="ch" href="https://ponerponix.tistory.com" target="_blank" rel="noopener">
+        <span class="ch-ico tt" aria-hidden="true">T</span>
+        <span class="ch-txt"><span class="ch-name">티스토리 · 포너포닉스</span><span class="ch-handle">ponerponix.tistory.com</span></span>
+        <span class="ch-go" aria-hidden="true">›</span>
+      </a>
+      <a class="ch" href="https://www.instagram.com/poner6165/" target="_blank" rel="noopener">
+        <span class="ch-ico ig" aria-hidden="true">IG</span>
+        <span class="ch-txt"><span class="ch-name">인스타그램</span><span class="ch-handle">@poner6165</span></span>
+        <span class="ch-go" aria-hidden="true">›</span>
+      </a>
+      <a class="ch" href="https://www.threads.com/@poner6165" target="_blank" rel="noopener">
+        <span class="ch-ico th" aria-hidden="true">@</span>
+        <span class="ch-txt"><span class="ch-name">스레드</span><span class="ch-handle">@poner6165</span></span>
+        <span class="ch-go" aria-hidden="true">›</span>
+      </a>
+      <a class="ch" href="https://x.com/jenya1450531" target="_blank" rel="noopener">
+        <span class="ch-ico x" aria-hidden="true">X</span>
+        <span class="ch-txt"><span class="ch-name">X (트위터)</span><span class="ch-handle">@jenya1450531</span></span>
+        <span class="ch-go" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p class="f-brand">포너포믹스 · 쇼츠 추천템</p>
+    <p>이 페이지의 링크는 제휴 링크를 포함하고 있습니다.</p>
+    <p>가격·재고·배송 정보는 토스쇼핑 판매처 기준이며 달라질 수 있습니다.</p>
+    <p>© 2026 포너포믹스</p>
+  </footer>
+
+</div>
+
+<noscript>
+  <div class="wrap"><div class="empty"><p class="e-title">검색과 상품 목록을 보려면 JavaScript를 켜 주세요.</p></div></div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+  var statusEl = document.getElementById('status');
+  var inputEl = document.getElementById('q');
+  var clearEl = document.getElementById('clear');
+  var products = [];
+
+  function norm(v) {
+    return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function toTags(tag) {
+    if (Array.isArray(tag)) return tag;
+    if (typeof tag === 'string' && tag.trim()) return tag.split(/[,\/]/);
+    return [];
+  }
+
+  function isHttpUrl(u) {
+    return typeof u === 'string' && /^https?:\/\//i.test(u);
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function haystack(p) {
+    return norm([
+      p.no,
+      p.title,
+      p.subtitle,
+      (Array.isArray(p.specs) ? p.specs : []).join(' '),
+      p.safetyNote,
+      p.priceNote,
+      toTags(p.tag).join(' ')
+    ].join(' '));
+  }
+
+  function matches(p, query) {
+    var q = norm(query);
+    if (!q) return true;
+    var no = norm(p.no);
+    var tokens = q.replace(/^#+/, '').split(' ').filter(Boolean);
+    var hay = haystack(p);
+
+    // 번호로 찾기: "01", "#01", "1" 모두 #01과 일치
+    if (tokens.length === 1 && /^\d+$/.test(tokens[0])) {
+      if (parseInt(tokens[0], 10) === parseInt(no, 10)) return true;
+      if (no.indexOf(tokens[0]) !== -1) return true;
+    }
+    return tokens.every(function (t) {
+      var clean = t.replace(/^#+/, '');
+      if (!clean) return true;
+      return hay.indexOf(clean) !== -1 || no.indexOf(clean) !== -1;
+    });
+  }
+
+  function buildCard(p, index) {
+    var card = el('article', 'card');
+    card.setAttribute('data-no', p.no || '');
+
+    // 사진 + 번호 배지
+    var media = el('div', 'media');
+    if (typeof p.image === 'string' && p.image) {
+      var img = el('img');
+      img.src = p.image;
+      img.alt = (p.title || '추천 상품') + ' 사진';
+      img.width = 800;
+      img.height = 800;
+      img.loading = index === 0 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      media.appendChild(img);
+    }
+    if (p.no) media.appendChild(el('span', 'badge', '#' + p.no));
+    card.appendChild(media);
+
+    var body = el('div', 'body');
+    body.appendChild(el('h2', 'title', p.title || ''));
+    if (p.subtitle) body.appendChild(el('p', 'subtitle', p.subtitle));
+
+    // 핵심 스펙 2~3줄
+    var specs = Array.isArray(p.specs) ? p.specs : (p.specs ? [p.specs] : []);
+    if (specs.length) {
+      var ul = el('ul', 'specs');
+      specs.forEach(function (s) { ul.appendChild(el('li', '', s)); });
+      body.appendChild(ul);
+    }
+
+    // 안전 메모
+    if (p.safetyNote) {
+      var safety = el('p', 'safety');
+      safety.appendChild(el('strong', '', '⚠ 꼭 확인하세요'));
+      safety.appendChild(document.createTextNode(p.safetyNote));
+      body.appendChild(safety);
+    }
+
+    // 가격 안내
+    body.appendChild(el('p', 'price', p.priceNote || '가격은 토스쇼핑에서 확인'));
+
+    // 큰 구매 버튼
+    if (isHttpUrl(p.buyUrl)) {
+      var buy = el('a', 'btn-buy');
+      buy.href = p.buyUrl;
+      buy.target = '_blank';
+      buy.rel = 'sponsored noopener noreferrer';
+      buy.appendChild(document.createTextNode('토스쇼핑에서 보기'));
+      var arrow = el('span', 'arrow', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+      buy.appendChild(arrow);
+      body.appendChild(buy);
+      body.appendChild(el('p', 'btn-note', '제휴 링크 · 판매처에서 가격·재고 확인'));
+    }
+
+    // 관련 쇼츠 보조 링크
+    if (isHttpUrl(p.shortsUrl)) {
+      var shorts = el('a', 'btn-shorts');
+      shorts.href = p.shortsUrl;
+      shorts.target = '_blank';
+      shorts.rel = 'noopener noreferrer';
+      var play = el('span', 'play', '▶');
+      play.setAttribute('aria-hidden', 'true');
+      shorts.appendChild(play);
+      shorts.appendChild(document.createTextNode('관련 쇼츠 보기'));
+      body.appendChild(shorts);
+    }
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function render() {
+    var query = inputEl.value || '';
+    var shown = products.filter(function (p) { return matches(p, query); });
+
+    listEl.textContent = '';
+    shown.forEach(function (p, i) { listEl.appendChild(buildCard(p, i)); });
+
+    var hasQuery = norm(query).length > 0;
+    emptyEl.hidden = shown.length > 0;
+    listEl.hidden = shown.length === 0;
+
+    if (hasQuery) {
+      statusEl.textContent = '「' + query.trim() + '」 검색 결과 ' + shown.length + '개';
+    } else {
+      statusEl.textContent = '전체 ' + products.length + '개';
+    }
+
+    clearEl.hidden = !hasQuery;
+  }
+
+  inputEl.addEventListener('input', render);
+  clearEl.addEventListener('click', function () {
+    inputEl.value = '';
+    render();
+    inputEl.focus();
+  });
+
+  fetch('products.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      products = Array.isArray(data) ? data : (data && Array.isArray(data.products) ? data.products : []);
+      render();
+    })
+    .catch(function () {
+      listEl.hidden = true;
+      emptyEl.hidden = false;
+      emptyEl.querySelector('.e-title').textContent = '상품 목록을 불러오지 못했습니다';
+      emptyEl.querySelector('.e-sub').textContent = '잠시 후 새로고침해 주세요.';
+      statusEl.textContent = '';
+    });
+})();
+</script>
+</body>
+</html>
